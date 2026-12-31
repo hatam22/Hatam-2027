@@ -258,7 +258,7 @@ function openPage(el){
   renderGoals();$('page').hidden=false;flip($('page'),false);$('pclose').focus({preventScroll:true});
 }
 function flip(card,reverse){
-  constr=from.firstChild.getBoundingClientRect(),c=card.getBoundingClientRect();
+  const r=from.firstChild.getBoundingClientRect(),c=card.getBoundingClientRect();
   const small={transform:`translate(${r.x+r.width/2-c.x-c.width/2}px,${r.y+r.height/2-c.y-c.height/2}px) scale(${r.width/c.width},${r.height/c.height})`,opacity:.2};
   const frames=[small,{transform:'none',opacity:1}];
   if(reverse)frames.reverse();
