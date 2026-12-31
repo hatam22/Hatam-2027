@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نقشه‌ی ۸۱ خانه</title>
+<meta name="claude:search" content="جدول هدف‌گذاری ۹×۹ قابل‌ویرایش با زوم، مشابه روش هارادا. در هر خانه متن دلخواه بنویسید.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f8;--ink:#181a33;--cell:#fff;--line:#d5d8ea;--accent:#f5c518;--soft:#e4e7f6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1024;--ink:#f1f0ff;--cell:#1b1d3a;--line:#31345c;--soft:#25284a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1024;--ink:#f1f0ff;--cell:#1b1d3a;--line:#31345c;--soft:#25284a}
+*{box-sizing:border-box;margin:0;font-family:Vazirmatn,Tahoma,sans-serif}
+body{background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 10px}
+h1{font-size:1.5rem;font-weight:800}
+p{font-size:.85rem;opacity:.7;text-align:center}
+.stage{width:min(96vw,78vh,760px);aspect-ratio:1;overflow:hidden;border-radius:18px}
+.board{position:relative;width:100%;height:100%;display:grid;grid:repeat(3,1fr)/repeat(3,1fr);gap:1.6%;direction:ltr;container-type:inline-size;transform-origin:0 0;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.block{display:grid;grid:repeat(3,1fr)/repeat(3,1fr);gap:.35cqw;transition:opacity .5s}
+.zoomed .block:not(.on){opacity:.15}
+.cell{border:0;border-radius:1.1cqw;background:var(--cell);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font-size:1.7cqw;line-height:1.5;padding:.3cqw;overflow:hidden;cursor:pointer;overflow-wrap:anywhere;min-width:0;min-height:0;white-space:pre-wrap;transition:filter .2s}
+.cell:hover{filter:brightness(1.12)}
+.cell:focus-visible,button:focus-visible{outline:2px solid var(--accent)}
+:root{--bg:#e6e6e6;--ink:#161616;--cell:#cbcbcb;--mid:#909090;--core:#fff;--line:#0000001f;--accent:#333;--soft:#d8d8d8;--panel:#f4f4f4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101010;--ink:#f2f2f2;--cell:#474747;--mid:#262626;--core:#f0f0f0;--line:#ffffff1f;--accent:#ddd;--soft:#333;--panel:#181818}}
+:root[data-theme=dark]{--bg:#101010;--ink:#f2f2f2;--cell:#474747;--mid:#262626;--core:#f0f0f0;--line:#ffffff1f;--accent:#ddd;--soft:#333;--panel:#181818}
+.cell{position:relative}
+.cell.mid{background:var(--mid)}
+.cell.core{background:var(--core);color:#111;font-weight:800}
+.cell.goal{box-shadow:inset 0 0 0 .5cqw #777}
+.cell.has::after{content:'';position:absolute;bottom:.5cqw;left:50%;width:.8cqw;height:.8cqw;margin-left:-.4cqw;border-radius:50%;background:currentColor}
+.editing .cell{outline:1px dashed var(--ink);outline-offset:-2px}
+.btn.main,.btn[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+.card{border-top-color:var(--accent)}
+.page{position:fixed;inset:0;z-index:4;background:var(--panel);overflow:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px))}
+.page[hidden]{display:none}
+.inner{max-width:520px;margin:auto;display:flex;flex-direction:column;gap:16px}
+.inner h2{font-size:1.5rem;overflow-wrap:anywhere;white-space:pre-wrap}
+ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+li,form{display:flex;gap:10px;align-items:center}
+li{background:var(--soft);border-radius:14px;padding:10px 14px}
+li span{flex:1;min-width:0;overflow-wrap:anywhere}
+li input:checked+span{text-decoration:line-through;opacity:.55}
+li input{width:20px;height:20px;accent-color:#666}
+li button{border:0;background:none;color:var(--ink);font-size:1.3rem;cursor:pointer}
+form input{flex:1;min-width:0;border:0;border-radius:99px;padding:11px 16px;background:var(--soft);color:var(--ink);font-size:1rem}
+.bar{display:flex;gap:8px;min-height:42px}
+.btn{border:0;border-radius:99px;padding:9px 18px;background:var(--soft);color:var(--ink);font-weight:600;cursor:pointer}
+.btn.main{background:var(--accent);color:#14152b}
+.veil{position:fixed;inset:0;background:#0709189c;backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}
+.veil[hidden]{display:none}
+.card{width:min(100%,430px);background:var(--cell);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;border-top:8px solid var(--accent)}
+textarea{width:100%;height:36vh;resize:none;border:0;border-radius:14px;background:var(--soft);color:var(--ink);padding:14px;font-size:1.15rem;line-height:1.8}
+.row{display:flex;justify-content:space-between;gap:8px}
+body[data-d=moss]{color-scheme:dark;--bg:#0c1712;--ink:#f2f7ee;--cell:#1f3a2d;--mid:#3f6b50;--core:#e9f0c9;--line:#fff2;--accent:#c5e08a;--soft:#1f3a2d;--panel:#0c1712;--font:Vazirmatn}
+body[data-d=sea]{color-scheme:dark;--bg:#06141c;--ink:#f2f7ee;--cell:#12384a;--mid:#1f6f78;--core:#d6fbf0;--line:#fff2;--accent:#7ee8d0;--soft:#12384a;--panel:#06141c;--font:Vazirmatn}
+body[data-d=ember]{color-scheme:dark;--bg:#180f14;--ink:#f2f7ee;--cell:#3d2430;--mid:#7a3f45;--core:#ffd9a0;--line:#fff2;--accent:#ffb870;--soft:#3d2430;--panel:#180f14;--font:Vazirmatn}
+body[data-d] .stage{overflow:visible;touch-action:none}
+body[data-d] .board{display:block;transform:none;container-type:normal}
+.board .block{display:contents}
+body[data-d] .cell{position:absolute;inset:0;width:100%;height:100%;border-radius:0;padding:0;box-shadow:none;transition:filter .3s}
+body[data-d] .cell span{position:absolute;translate:-50% -50%;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;pointer-events:none;font-family:Vazirmatn,sans-serif;line-height:1.5}
+body[data-d] .cell.core{color:#10201a;font-weight:800}
+body[data-d] .cell.goal{background:var(--accent)}
+body[data-d] .cell.has::after{display:none}
+.cell.has span{text-decoration:underline;text-underline-offset:4px}
+.zoomed .block:not(.on) .cell{filter:brightness(.5)}
+body[data-d] .cell:focus-visible{filter:brightness(1.4)}
+.picks{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.picks{display:none}
+.year{display:none;direction:ltr;font:900 clamp(64px,22vmin,150px)/1.1 Vazirmatn,sans-serif;filter:drop-shadow(0 0 18px #7ee8d088)}
+body.full .year{display:flex}
+.year span{background:linear-gradient(110deg,#7ee8d0,#fff 25%,#4cc3ff 50%,#ffd9a0 75%,#7ee8d0) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .8s cubic-bezier(.2,1.6,.4,1) backwards,shine 4s linear infinite,float 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.12s),0s,calc(var(--i)*.2s + 1s)}
+@keyframes pop{from{opacity:0;scale:.2;rotate:-40deg}}
+@keyframes shine{to{background-position:-300% 0}}
+@keyframes float{50%{translate:0 -8px}}
+@media(prefers-reduced-motion:reduce){.year span{animation:none}}
+body[data-d].full{justify-content:center}
+body.full h1,body.full #hint,body.full .bar .btn:not(#all){display:none}
+body[data-d].full .stage{width:min(98vw,calc(100vh - 100px - clamp(70px,25vmin,166px)));touch-action:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="2027">
+<meta name="theme-color" content="#06141c">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<h1>نقشه‌ی ۸۱ خانه</h1>
+<div class="picks" id="picks" role="group" aria-label="انتخاب طرح"><button class="btn" data-v="moss">خزه</button><button class="btn" data-v="sea">دریا</button><button class="btn" data-v="ember">اخگر</button></div>
+<div class="picks" id="shapes" role="group" aria-label="انتخاب شکل"></div>
+<p id="hint"></p>
+<div class="year" role="img" aria-label="2027"><span style="--i:0">2</span><span style="--i:1">0</span><span style="--i:2">2</span><span style="--i:3">7</span></div>
+<div class="stage"><div class="board" id="board"></div></div>
+<div class="bar">
+<button class="btn main" id="back" hidden>نمای کامل</button>
+<button class="btn" id="edit" aria-pressed="false">ویرایش گرید</button>
+<button class="btn" id="all" aria-pressed="false">دیدن کل جدول</button>
+<button class="btn" id="reset">پاک کردن همه</button>
+</div>
+<div class="page" id="page" role="dialog" aria-modal="true" aria-labelledby="ptitle" hidden><div class="inner">
+<div><button class="btn" id="pclose">بازگشت به گرید</button></div>
+<h2 id="ptitle" dir="auto"></h2>
+<ul id="list"></ul>
+<p id="empty">هنوز گولی ننوشته‌ای. اولین گول را پایین اضافه کن.</p>
+<form id="add"><input id="newgoal" dir="auto" placeholder="گول جدید…" aria-label="گول جدید"><button class="btn main">افزودن</button></form>
+</div></div>
+<div class="veil" id="veil" hidden>
+<div class="card" role="dialog" aria-modal="true" aria-label="ویرایش خانه">
+<textarea id="text" dir="auto" placeholder="هر چه می‌خواهی بنویس…"></textarea>
+<div class="row"><button class="btn" id="clear">خالی کردن</button><button class="btn main" id="done">ذخیره</button></div>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id), KEY='grid81';
+const hues=[265,190,135,15,0,330,95,215,35];
+const names=['خواب','تحرک','تغذیه','تمرکز','۲۰۲۷ بهترین سال من','ذهنیت','روابط','مالی','عادت‌های دیجیتال'];
+let data={};
+names.forEach((n,i)=>data[key(4,i)]=n);
+try{const s=localStorage.getItem(KEY);if(s)data=JSON.parse(s)}catch(e){}
+// the 8 names in the middle block are the same cells as the centres of the outer blocks
+function key(b,c){return b===4&&c!==4?c+'-4':b+'-'+c}
+const board=$('board'),els=[];
+let zoom=null,current=null,from=null,editing=false,goals={};
+try{goals=JSON.parse(localStorage.getItem(KEY+'-goals'))||{}}catch(e){}
+for(let b=0;b<9;b++){
+  const block=document.createElement('div');block.className='block';
+  for(let c=0;c<9;c++){
+    const el=document.createElement('button');el.className='cell';el.dir='auto';
+    const k=key(b,c);el.dataset.k=k;
+    if(c===4)el.classList.add('core');else if(b===4)el.classList.add('mid');
+    if(b===4&&c===4)el.classList.add('goal');
+    el.onclick=()=>zoom!==b?zoomTo(b):editing?open(el):openPage(el);
+    el.append(document.createElement('span'));els.push(el);block.append(el);
+  }
+  board.append(block);
+}
+// the whole grid is one warped surface: column/row weights ease toward a target
+const one=()=>Array(9).fill(1);
+let full=false;
+function setFull(on){full=on;document.body.classList.toggle('full',on);$('all').setAttribute('aria-pressed',on);$('all').textContent=on?'بازگشت به سه‌طبقه':'دیدن کل جدول'}
+let wx=one(),wy=one(),tx=one(),ty=one(),bulge=1,tb=1,raf=0,finger=null,start=null,moved=false;
+function retarget(){
+  const weight=(i,part,f)=>zoom!==null?((i/3|0)===part?7:1):f===null?1:1+1.4*Math.exp(-((i+.5-f)**2)/2);
+  tx=tx.map((_,i)=>weight(i,zoom%3,finger&&finger.x));
+  ty=ty.map((_,i)=>weight(i,zoom/3|0,finger&&finger.y));
+  if(zoom!==null&&full)setFull(false);
+  tb=full?0:zoom===null?1:.25;
+  if(!raf)raf=requestAnimationFrame(step);
+}
+function step(){
+  const k=matchMedia('(prefers-reduced-motion:reduce)').matches?1:.17;let d=0;
+  const ease=(a,t)=>{d=Math.max(d,Math.abs(t-a));return a+(t-a)*k};
+  morph=ease(morph,1);wx=wx.map((a,i)=>ease(a,tx[i]));wy=wy.map((a,i)=>ease(a,ty[i]));bulge=ease(bulge,tb);
+  draw();raf=d>.003?requestAnimationFrame(step):0;
+}
+const edges=w=>{const sum=w.reduce((a,b)=>a+b);let t=0;return[-1,...w.map(v=>(t+=v)/sum*2-1)]};
+function draw(){
+  const size=board.offsetWidth,ex=edges(wx),ey=edges(wy);
+  // zoomed, the shape relaxes toward a flat one so text stays readable
+  const map=(u,v)=>{const a=shapes[prev][1](u,v,cur),b=shapes[shape][1](u,v,cur),q=(i,o)=>{const g=a[i]+(b[i]-a[i])*morph;return((o+(g-o)*bulge)+1)/2*size};return[q(0,u),q(1,v)]};
+  const side=(e,i)=>{const w=e[i+1]-e[i],g=n=>Math.min(n?.014:.005,w*.2);return[e[i]+g(i%3===0),e[i+1]-g(i%3===2)]};
+  els.forEach((el,n)=>{
+    const b=n/9|0,c=n%9,[x0,x1]=side(ex,b%3*3+c%3),[y0,y1]=side(ey,(b/3|0)*3+(c/3|0)),pts=[],N=8;
+    const bx=b%3*3,by=(b/3|0)*3;cur={b,x0:ex[bx],x1:ex[bx+3],y0:ey[by],y1:ey[by+3]};
+    for(let i=0;i<N;i++)pts.push(map(x0+(x1-x0)*i/N,y0));
+    for(let i=0;i<N;i++)pts.push(map(x1,y0+(y1-y0)*i/N));
+    for(let i=0;i<N;i++)pts.push(map(x1-(x1-x0)*i/N,y1));
+    for(let i=0;i<N;i++)pts.push(map(x0,y1-(y1-y0)*i/N));
+    el.style.clipPath='polygon('+pts.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join()+')';
+    const xm=(x0+x1)/2,ym=(y0+y1)/2,m=map(xm,ym),len=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),a=len(map(x0,ym),map(x1,ym)),d=len(map(xm,y0),map(xm,y1));
+    const w=Math.min(a,d*1.5)*.82,h=Math.min(d,a*1.3)*.82,font=Math.min(18,Math.min(w,h)*.27);
+    el.firstChild.style.cssText=`left:${m[0]}px;top:${m[1]}px;width:${w}px;height:${h}px;font-size:${font}px;opacity:${font<5?0:1}`;
+  });
+}
+const stage=board.parentElement;
+stage.onpointerdown=e=>{start=[e.clientX,e.clientY];moved=false};
+stage.onpointermove=e=>{
+  if(full||zoom!==null||(e.pointerType!=='mouse'&&!e.buttons))return;
+  if(start&&e.buttons&&Math.hypot(e.clientX-start[0],e.clientY-start[1])>10)moved=true;
+  const r=board.getBoundingClientRect();finger={x:(e.clientX-r.x)/r.width*9,y:(e.clientY-r.y)/r.height*9};retarget();
+};
+stage.onpointerup=stage.onpointerleave=stage.onpointercancel=()=>{start=null;if(finger){finger=null;retarget()}};
+board.addEventListener('click',e=>{if(moved){e.stopPropagation();moved=false}},true);
+const P=Math.PI;
+const pol=(a,r)=>[r*Math.sin(a),-r*Math.cos(a)];
+const base=v=>.24+.38*(1-v);
+const poly=(a,n)=>{const s=2*P/n;return Math.cos(s/2)/Math.cos((((a%s)+s)%s)-s/2)};
+// the eight outer areas circle around the main goal, which sits in the middle
+const orbit=petal=>(u,v,c)=>{
+  const x=(u-c.x0)/(c.x1-c.x0)*2-1,y=(v-c.y0)/(c.y1-c.y0)*2-1;
+  if(c.b===4)return[x*Math.sqrt(1-y*y/2)*.34,y*Math.sqrt(1-x*x/2)*.34];
+  const k=[0,1,2,5,8,7,6,3].indexOf(c.b),out=petal?1-.2*x*x:1;
+  return pol((k-1)*P/4+x*P/8*(petal?.9:.97),.4+(out-.4)*(1-y)/2);
+};
+const H=a=>poly(a,6);
+const hp=(a,r,turn=0)=>pol(a,r*H(a-turn));
+const solid=(u,v,turn=0)=>radial(u,v,a=>poly(a+P/2-turn,6));
+const hexOrbit=(u,v,c)=>{const[x,y]=orbit(false)(u,v,c),a=Math.atan2(x,-y),k=H(a);return[x*k,y*k]};
+const shapes={
+  hexring:['حلقه‌ی ۶ضلعی',(u,v)=>hp(u*P,base(v))],
+  steps:['سه‌طبقه',(u,v)=>{const t=(1-v)/2,k=Math.min(2,t*3|0);return hp(u*P,.24+t*.66+k*.05)}],
+  gear:['چرخ‌دنده',(u,v)=>hp(u*P,base(v)*(v<0&&Math.sin(u*P*18)>0?1+.12*v:1))],
+  vortex:['گرداب',(u,v)=>{const[x,y]=solid(u,v),r=Math.hypot(x,y),a=Math.atan2(y,x)+(1-r)*1.6;return[r*Math.cos(a),r*Math.sin(a)]}],
+  tall:['کشیده',(u,v)=>{const[x,y]=hp(u*P,base(v));return[x*.74,y]}],
+  wide:['پهن',(u,v)=>{const[x,y]=hp(u*P,base(v),P/6);return[x,y*.7]}],
+  lens6:['عدسی ۶ضلعی',(u,v)=>{const[x,y]=solid(u,v),k=Math.hypot(x,y)**-.3||1;return[x*k,y*k]}],
+  snow:['دانه‌ی برف',(u,v)=>pol(u*P,base(v)*(.66+.34*Math.abs(Math.cos(3*u*P))**8))],
+  ripple:['موج‌دار',(u,v)=>hp(u*P,base(v)*(1+.07*Math.sin(u*P*12))/1.07)],
+  tri:['سه‌پر',(u,v)=>hp(u*P,base(v)*(1+.2*Math.cos(3*u*P))/1.2)],
+  hexpetal:['گلبرگ مداری',(u,v,c)=>{const[x,y]=orbit(true)(u,v,c),k=H(Math.atan2(x,-y));return[x*k,y*k]}]
+};
+// fade ripple: cells dim and return, starting at the centre and travelling outward
+function ripple(intro){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const size=board.offsetWidth;
+  els.forEach(el=>{
+    const t=el.firstChild.style,d=Math.hypot(parseFloat(t.left)-size/2,parseFloat(t.top)-size/2)/(size/2)||0;
+    el.animate(intro?[{opacity:0},{opacity:1}]:[{opacity:1},{opacity:0,offset:.4},{opacity:1}],{duration:intro?600:900,delay:d*700,easing:'ease-in-out',fill:'backwards'});
+  });
+}
+let shape='hexring',prev='hexring',morph=1,cur;
+function pick(n){
+  if(!shapes[n])n='hexring';
+  prev=shape;shape=n;morph=0;
+  [...$('shapes').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===n));
+  try{localStorage.setItem(KEY+'-shape',n)}catch(e){}
+  zoomTo(null);
+  setTimeout(ripple,450);
+}
+Object.entries(shapes).forEach(([k,[t]])=>{const b=document.createElement('button');b.className='btn';b.dataset.v=k;b.textContent=t;$('shapes').append(b)});
+$('shapes').onclick=e=>{if(e.target.dataset.v)pick(e.target.dataset.v)};
+function paint(){els.forEach(e=>{e.classList.toggle('has',!!(goals[e.dataset.k]||[]).length);e.firstChild.textContent=data[e.dataset.k]||'';e.setAttribute('aria-label',e.textContent||'خانه‌ی خالی')})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(KEY+'-goals',JSON.stringify(goals))}catch(e){}}
+function zoomTo(b){
+  zoom=b;
+  [...board.children].forEach((x,i)=>x.classList.toggle('on',i===b));
+  board.classList.toggle('zoomed',b!==null);
+  retarget();
+  $('back').hidden=b===null;
+  $('hint').textContent=b===null?'روی هر خانه بزن تا بخش آن بزرگ شود':editing?'روی خانه بزن و متنش را ویرایش کن':'روی خانه بزن تا گول‌هایش را ببینی';
+}
+function renderGoals(){
+  const list=goals[current]||[];$('list').textContent='';$('empty').hidden=!!list.length;
+  list.forEach((g,i)=>{
+    const li=document.createElement('li'),box=document.createElement('input'),t=document.createElement('span'),x=document.createElement('button');
+    box.type='checkbox';box.checked=g.done;box.setAttribute('aria-label',g.t);t.textContent=g.t;t.dir='auto';x.textContent='×';x.setAttribute('aria-label','حذف گول');
+    box.onchange=()=>{g.done=box.checked;save()};
+    x.onclick=()=>{list.splice(i,1);save();paint();renderGoals()};
+    li.append(box,t,x);$('list').append(li);
+  });
+}
+function openPage(el){
+  from=el;current=el.dataset.k;$('ptitle').textContent=data[current]||'خانه‌ی بدون نام';
+  renderGoals();$('page').hidden=false;flip($('page'),false);$('pclose').focus({preventScroll:true});
+}
+function flip(card,reverse){
+  constr=from.firstChild.getBoundingClientRect(),c=card.getBoundingClientRect();
+  const small={transform:`translate(${r.x+r.width/2-c.x-c.width/2}px,${r.y+r.height/2-c.y-c.height/2}px) scale(${r.width/c.width},${r.height/c.height})`,opacity:.2};
+  const frames=[small,{transform:'none',opacity:1}];
+  if(reverse)frames.reverse();
+  const ms=matchMedia('(prefers-reduced-motion:reduce)').matches?0:380;
+  return card.animate(frames,{duration:ms,easing:'cubic-bezier(.2,.8,.2,1)'});
+}
+function open(el){
+  from=el;current=el.dataset.k;$('text').value=data[current]||'';
+  $('veil').hidden=false;flip($('veil').firstElementChild,false);$('text').focus({preventScroll:true});
+}
+function close(){
+  const o=!$('page').hidden?$('page'):$('veil');
+  if(o.hidden)return;
+  flip(o.id==='page'?o:o.firstElementChild,true).onfinish=()=>{o.hidden=true;from.focus({preventScroll:true})};
+}
+$('pclose').onclick=close;
+$('add').onsubmit=e=>{
+  e.preventDefault();const t=$('newgoal').value.trim();if(!t)return;
+  (goals[current]||=[]).push({t,done:false});$('newgoal').value='';save();paint();renderGoals();
+};
+$('edit').onclick=()=>{
+  editing=!editing;$('edit').setAttribute('aria-pressed',editing);$('edit').textContent=editing?'پایان ویرایش':'ویرایش گرید';
+  board.classList.toggle('editing',editing);zoomTo(zoom);
+};
+$('text').oninput=e=>{data[current]=e.target.value;paint();save()};
+$('clear').onclick=()=>{$('text').value='';data[current]='';paint();save();$('text').focus()};
+$('done').onclick=close;
+$('veil').onclick=e=>{if(e.target===$('veil'))close()};
+$('back').onclick=()=>zoomTo(null);
+let armed;
+$('reset').onclick=e=>{
+  const b=e.target;
+  if(!armed){b.textContent='مطمئنی؟ دوباره بزن';armed=setTimeout(()=>{armed=0;b.textContent='پاک کردن همه'},3000);return}
+  clearTimeout(armed);armed=0;b.textContent='پاک کردن همه';data={};goals={};paint();save();zoomTo(null);
+};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('veil').hidden&&$('page').hidden?zoomTo(null):close()});
+addEventListener('resize',()=>zoomTo(zoom));
+function design(v){
+  document.body.dataset.d=v;
+  [...$('picks').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  try{localStorage.setItem(KEY+'-design',v)}catch(e){}
+  zoomTo(zoom);
+}
+$('picks').onclick=e=>{if(e.target.dataset.v)design(e.target.dataset.v)};
+let saved;try{saved=localStorage.getItem(KEY+'-design')}catch(e){}
+paint();design([...$('picks').children].some(b=>b.dataset.v===saved)?saved:'moss');
+let ss;try{ss=localStorage.getItem(KEY+'-shape')}catch(e){}
+pick('steps');
+design('sea');
+$('all').onclick=()=>{const on=!full;setFull(on);zoomTo(null)};
+setInterval(()=>{if(!document.hidden&&$('page').hidden&&$('veil').hidden)ripple()},5000);
+$('back').addEventListener('click',()=>setTimeout(ripple,500));
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
